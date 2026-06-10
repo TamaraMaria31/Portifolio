@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Câmbio — Tamara Maria</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+<a href="../portfolio/index.html" class="back"><img src="de-volta.png" height="30" width="30" ></a>
+
+
+<div class="layout">
+  <div class="left">
+    <div>
+      <div class="big-title">CON<em>VERSOR</em><em>CÂMBIO</em></div>
+    </div>
+    <div class="quick-rates">
+      <div class="qr-label">taxas base BRL</div>
+      <div class="rate-item" onclick="setFrom('BRL','USD')"><span class="rate-pair">BRL → USD</span><span class="rate-val" id="qUSD">—</span></div>
+      <div class="rate-item" onclick="setFrom('BRL','EUR')"><span class="rate-pair">BRL → EUR</span><span class="rate-val" id="qEUR">—</span></div>
+      <div class="rate-item" onclick="setFrom('BRL','GBP')"><span class="rate-pair">BRL → GBP</span><span class="rate-val" id="qGBP">—</span></div>
+      <div class="rate-item" onclick="setFrom('BRL','JPY')"><span class="rate-pair">BRL → JPY</span><span class="rate-val" id="qJPY">—</span></div>
+      <div class="rate-item" onclick="setFrom('BRL','ARS')"><span class="rate-pair">BRL → ARS</span><span class="rate-val" id="qARS">—</span></div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="r-eyebrow">conversor em tempo real</div>
+    <div class="converter">
+      <div class="field">
+        <label class="field-lbl">Valor</label>
+        <div class="field-row">
+          <input class="amount-in" type="number" id="amt" value="1" min="0" step="any" oninput="convert()"/>
+          <select id="from" onchange="convert()">
+            <option value="BRL" selected>🇧🇷 BRL</option>
+            <option value="USD">🇺🇸 USD</option>
+            <option value="EUR">🇪🇺 EUR</option>
+            <option value="GBP">🇬🇧 GBP</option>
+            <option value="JPY">🇯🇵 JPY</option>
+            <option value="ARS">🇦🇷 ARS</option>
+            <option value="CLP">🇨🇱 CLP</option>
+            <option value="CAD">🇨🇦 CAD</option>
+            <option value="CNY">🇨🇳 CNY</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="swap-wrap"><button class="swap-btn" onclick="swap()" title="trocar">⇅</button></div>
+
+      <div class="field">
+        <label class="field-lbl">Para</label>
+        <div class="field-row">
+          <input class="amount-in" type="number" id="to_amt" readonly style="opacity:.7;cursor:default"/>
+          <select id="to" onchange="convert()">
+            <option value="USD" selected>🇺🇸 USD</option>
+            <option value="BRL">🇧🇷 BRL</option>
+            <option value="EUR">🇪🇺 EUR</option>
+            <option value="GBP">🇬🇧 GBP</option>
+            <option value="JPY">🇯🇵 JPY</option>
+            <option value="ARS">🇦🇷 ARS</option>
+            <option value="CLP">🇨🇱 CLP</option>
+            <option value="CAD">🇨🇦 CAD</option>
+            <option value="CNY">🇨🇳 CNY</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-display" style="margin-top:1.25rem">
+        <div class="res-amount" id="resAmt">—</div>
+        <div class="res-sub" id="resSub">aguardando taxas...</div>
+      </div>
+
+      <div class="hist-label">// histórico</div>
+      <div id="hist"><p class="no-hist">nenhuma conversão ainda</p></div>
+    </div>
+  </div>
+
+  <div class="api-note">
+    <span> <a href="https://open.er-api.com" target="_blank"></a></span>
+    <span id="rateDate"></span>
+  </div>
+</div>
+
+<script src="Script.js">
+</script>
+</body>
+</html>

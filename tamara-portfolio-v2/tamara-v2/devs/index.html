@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Devs — Tamara Maria</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@1,9..144,300&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+<a href="../portfolio/index.html" class="back"><img src="de-volta.png" height="30" width="30" ></a>
+
+<div class="wrap">
+  <div class="header">
+    <h1>BUSCAR <em>devs</em></h1>
+    <p class="sub">Pesquisa perfis e repos via API pública do GitHub</p>
+  </div>
+
+  <div class="search-box">
+    <div>
+      <div class="field-label">Usuário</div>
+      <div class="field-row">
+        <input type="text" id="inp" placeholder="ex: TamaraMaria31"/>
+        <button class="go-btn" id="goBtn" onclick="search()">→ ir</button>
+      </div>
+    </div>
+    <div>
+      <div class="field-label">Sugestões</div>
+      <div class="chips">
+        <button class="chip" onclick="quick('TamaraMaria31')">TamaraMaria31</button>
+        <button class="chip" onclick="quick('torvalds')">torvalds</button>
+        <button class="chip" onclick="quick('gvanrossum')">gvanrossum</button>
+        <button class="chip" onclick="quick('sindresorhus')">sindresorhus</button>
+        <button class="chip" onclick="quick('addyosmani')">addyosmani</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" id="loading">buscando usuário...</div>
+  <div class="err" id="err"></div>
+
+  <div class="profile" id="profile">
+    <div class="prof-head">
+      <img class="avatar" id="av" src="" alt=""/>
+      <div class="prof-right">
+        <div class="prof-name" id="pn"></div>
+        <div class="prof-handle" id="ph"></div>
+        <div class="prof-bio" id="pb"></div>
+        <div class="prof-metas" id="pm"></div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n" id="sr">—</div><div class="stat-l">Repos</div></div>
+      <div class="stat"><div class="stat-n" id="sf">—</div><div class="stat-l">Seguidores</div></div>
+      <div class="stat"><div class="stat-n" id="sg">—</div><div class="stat-l">Seguindo</div></div>
+    </div>
+    <div class="repos-label"> repositórios em destaque</div>
+    <div id="repos"></div>
+  </div>
+</div>
+
+<script src="Script.js"></script>
+</body>
+</html>

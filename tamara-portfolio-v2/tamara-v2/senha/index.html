@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+  <head>
+     <meta charset="UTF-8"/>
+     <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+     <title>Senhas — Tamara Maria</title>
+     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+     <link rel="Stylesheet" href="Style.css">
+  </head>
+   
+<body>
+
+
+<a href="../portfolio/index.html" class="back"><img src="voltar.png" height="30" width="30" ></a>
+
+<div class="wrap">
+  <div class="header">
+    <div class="eyebrow">Este é um projeto de gerrador de senhas.</div>
+    <h1>SENHA<br/><b>FORTE</b></h1>
+  </div>
+
+  <div class="out-box">
+    <div class="out-password" id="pwDisplay">Clique em gerar</div>
+    <div class="copy-wrap">
+      <button class="copy-btn" id="copyBtn" onclick="doCopy()">Copiar</button>
+      <button class="regen-btn" onclick="generate()">↺ novo</button>
+    </div>
+  </div>
+
+  <div class="strength-row">
+    <div class="str-bars">
+      <div class="sb" id="b1"></div><div class="sb" id="b2"></div>
+      <div class="sb" id="b3"></div><div class="sb" id="b4"></div>
+    </div>
+    <span class="str-label" id="strLabel">—</span>
+  </div>
+
+  <div class="control-block">
+    <div class="ctrl-title">Comprimento</div>
+    <div class="slider-row">
+      <span class="slider-lbl">Caracteres</span>
+      <span class="slider-val" id="lenVal">16</span>
+    </div>
+    <input type="range" id="lenSlider" min="6" max="64" value="16" oninput="onLen()"/>
+  </div>
+
+  <div class="toggle-grid">
+    <div class="toggle-row">
+      <label for="ckU">Maiúsculas</label>
+      <label class="switch"><input type="checkbox" id="ckU" checked onchange="generate()"><span class="knob"></span></label>
+    </div>
+    <div class="toggle-row">
+      <label for="ckL">Minúsculas</label>
+      <label class="switch"><input type="checkbox" id="ckL" checked onchange="generate()"><span class="knob"></span></label>
+    </div>
+    <div class="toggle-row">
+      <label for="ckN">Números</label>
+      <label class="switch"><input type="checkbox" id="ckN" checked onchange="generate()"><span class="knob"></span></label>
+    </div>
+    <div class="toggle-row">
+      <label for="ckS">Símbolos</label>
+      <label class="switch"><input type="checkbox" id="ckS" onchange="generate()"><span class="knob"></span></label>
+    </div>
+  </div>
+
+  <div class="history-block">
+    <div class="history-title">Histórico</div>
+    <div id="hist"><p class="no-history">Nenhuma senha ainda</p></div>
+     <div class="hist-item"><button class="hist-copy"><img src="colar.png" height="25" width="25" onclick="doCopy()"></button></div>
+  </div>
+</div>
+
+<script src="Script.js"></script>
+</body>
+</html>

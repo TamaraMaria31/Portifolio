@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pomodoro — Tamara Maria</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="Style.css">
+</head>
+<body>
+<a href="../portfolio/index.html" class="back"><img src="de-volta.png" height="30" width="30" ></a>
+
+<div class="wrap">
+  
+  <h1>POMODORO</h1>
+  
+
+  <div class="modes">
+    <button class="mode-tab on" id="tbF" onclick="setMode('focus')">Foco</button>
+    <button class="mode-tab" id="tbS" onclick="setMode('short')">Pausa Curta</button>
+    <button class="mode-tab" id="tbL" onclick="setMode('long')">Pausa Longa</button>
+  </div>
+
+  <div class="ring-wrap">
+    <svg class="dial" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+      <circle class="dial-bg" cx="130" cy="130" r="116"/>
+      <circle class="dial-fill" id="df" cx="130" cy="130" r="116" stroke-dasharray="729" stroke-dashoffset="0"/>
+    </svg>
+    <div class="center">
+      <div class="time-big" id="td">25:00</div>
+      <div class="mode-lbl" id="ml">Foco</div>
+    </div>
+  </div>
+
+  <div class="session-dots" id="sdots"></div>
+
+  <div class="controls">
+    <button class="play-btn" id="pb" onclick="toggle()">▶ INICIAR</button>
+    <button class="reset-btn" onclick="reset()">↺ RESET</button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat"><div class="stat-n" id="sn">0</div><div class="stat-l">Sessões</div></div>
+    <div class="stat"><div class="stat-n" id="sm">0</div><div class="stat-l">Min Foco</div></div>
+    <div class="stat"><div class="stat-n" id="sh">0</div><div class="stat-l">Hoje</div></div>
+  </div>
+
+  <div class="task-wrap">
+    <div class="task-lbl">focando em</div>
+    <input type="text" placeholder="no que você está trabalhando agora?"/>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<script src="Script.js"></script>
+</body>
+</html>

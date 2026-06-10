@@ -1,0 +1,245 @@
+
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── TOKENS ── */
+  :root {
+    --navy:      #0D2137;
+    --blue:      #1A5276;
+    --blue-mid:  #2874A6;
+    --sky:       #D6EAF8;
+    --sky-soft:  #EBF5FB;
+    --white:     #FFFFFF;
+    --ink:       #1C1C1C;
+    --muted:     #5D6D7E;
+    --rule:      #BDC3C7;
+    --accent:    #1ABC9C;   /* teal pop */
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-head: 'IBM Plex Serif', serif;
+  }
+
+  /* ── BASE ── */
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: #ECF0F1;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── WRAPPER ── */
+  .page {
+    max-width: 860px;
+    margin: 32px auto;
+    background: var(--white);
+    box-shadow: 0 4px 40px rgba(0,0,0,.14);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    padding: 40px 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.04);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.03);
+  }
+
+  /* ATS-critical: plain <h1> so parsers read it cleanly */
+  h1 {
+    font-family: var(--font-head);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+  .tagline {
+    margin-top: 6px;
+    font-size: .9rem;
+    color: #A9CCE3;
+    font-style: italic;
+    letter-spacing: .5px;
+  }
+  .contact-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 20px;
+    font-size: .8rem;
+    color: #D6EAF8;
+  }
+  .contact-bar a { color: #A9CCE3; text-decoration: none; }
+  .contact-bar a:hover { text-decoration: underline; }
+  .contact-bar span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── BODY LAYOUT ── */
+  /* Single column for ATS — sidebar is purely visual via padding tricks */
+  .body { display: flex; }
+
+  .sidebar {
+    width: 230px;
+    min-width: 230px;
+    background: var(--sky-soft);
+    border-right: 2px solid var(--sky);
+    padding: 28px 20px;
+  }
+  .main {
+    flex: 1;
+    padding: 28px 36px;
+  }
+
+  /* ── SECTION HEADINGS ── */
+  /* Use <h2> tags — ATS parsers expect standard heading hierarchy */
+  h2 {
+    font-family: var(--font-body);
+    font-size: .68rem;
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    margin-top: 26px;
+  }
+  .sidebar h2 { margin-top: 22px; font-size: .62rem; }
+  .sidebar h2:first-child, .main h2:first-child { margin-top: 0; }
+
+  /* ── SIDEBAR: SKILL GROUPS ── */
+  .skill-group { margin-bottom: 14px; }
+  .skill-label {
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--blue-mid);
+    margin-bottom: 5px;
+  }
+  /* Skill tags: readable by ATS as plain text */
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    background: var(--blue);
+    color: var(--white);
+    font-size: .64rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+
+  /* ── SIDEBAR: COURSES ── */
+  .course-list { list-style: none; padding: 0; }
+  .course-list li {
+    font-size: .74rem;
+    color: var(--ink);
+    border-left: 2px solid var(--blue-mid);
+    padding-left: 9px;
+    margin-bottom: 9px;
+    line-height: 1.4;
+  }
+  .course-list li strong {
+    display: block;
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  /* ── SIDEBAR: LANGS ── */
+  .lang { display: flex; justify-content: space-between; font-size: .76rem; margin-bottom: 6px; }
+  .lang-lvl { font-weight: 700; color: var(--blue); }
+
+  /* ── MAIN: SOBRE ── */
+  .sobre {
+    font-size: .86rem;
+    color: #2C3E50;
+    line-height: 1.7;
+    border-left: 4px solid var(--accent);
+    background: #F0FDF9;
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ── MAIN: EDUCATION ── */
+  .edu-item { margin-bottom: 14px; }
+  .edu-degree { font-weight: 700; font-size: .9rem; color: var(--navy); }
+  .edu-inst   { font-size: .82rem; color: var(--muted); }
+  .edu-period { font-size: .78rem; color: var(--blue-mid); font-style: italic; }
+
+  /* ── MAIN: EXPERIENCE ── */
+  .job { margin-bottom: 18px; }
+  .job-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+  .job-title   { font-weight: 700; font-size: .9rem; color: var(--navy); }
+  .job-company { font-weight: 600; color: var(--blue-mid); font-size: .85rem; margin-left: 6px; }
+  .job-period  { font-size: .76rem; color: var(--muted); font-style: italic; }
+  /* ATS reads <ul><li> perfectly */
+  .job ul { list-style: disc; padding-left: 18px; margin-top: 7px; }
+  .job ul li { font-size: .82rem; color: #2C3E50; margin-bottom: 5px; line-height: 1.55; }
+
+  /* ── MAIN: PROJECTS ── */
+  .project { margin-bottom: 14px; }
+  .project-title { font-weight: 700; font-size: .88rem; color: var(--navy); }
+  .project-tech  { font-size: .74rem; color: var(--blue-mid); font-weight: 600; margin: 2px 0 5px; }
+  .project-desc  { font-size: .81rem; color: #2C3E50; line-height: 1.55; }
+  .project-link  { display: inline-block; margin-top: 4px; font-size: .75rem; color: var(--blue-mid); text-decoration: none; font-weight: 600; }
+  .project-link:hover { text-decoration: underline; }
+
+  /* ── MAIN: SOFT SKILLS ── */
+  .soft-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+  .soft-tag {
+    background: var(--sky);
+    border: 1px solid #A9CCE3;
+    color: var(--navy);
+    font-size: .76rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; max-width: 100%; border-radius: 0; }
+    header { -webkit-print-color-adjust: exact; }
+    .print-btn { display: none; }
+  }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    font-family: var(--font-body);
+    transition: background .2s;
+  }
+  .print-btn:hover { background: var(--blue); }
+
+  @media (max-width: 620px) {
+    .body { flex-direction: column; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 2px solid var(--sky); }
+    h1 { font-size: 1.8rem; }
+    .main { padding: 20px 22px; }
+    header { padding: 28px 22px 22px; }
+  }
